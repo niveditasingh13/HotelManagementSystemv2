@@ -15,4 +15,6 @@ public interface IBookingService {
     Booking getBooking(Long bookingId);
 
     List<Booking> getAllBookings();
+
+    List<Booking> getBookingsByCustomer(Long customerId);
 }

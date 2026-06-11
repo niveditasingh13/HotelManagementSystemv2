@@ -19,4 +19,5 @@ public interface BookingRepository extends GenericRepository<Booking, Long>{
     List<Booking> findAll();
 
     List<Booking> findByCustomerId(Long customerId);
+    boolean existsByRoomId(Long roomId);
 }

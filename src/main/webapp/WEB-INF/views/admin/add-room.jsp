@@ -1,24 +1,28 @@
+<%@ page isELIgnored="false" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 
 <html>
 
 <head>
 
-```
+
 <title>Add Room</title>
-```
+
 
 </head>
 
 <body>
 
+<p style="color:red;">
+    ${errorMessage}
+</p>
 <h1>Add New Room</h1>
+
 
 <form action="<%= request.getContextPath() %>/admin/add-room"
       method="post">
 
 
-```
 <label>
     Room Number:
 </label>
@@ -86,7 +90,7 @@
 
 <input type="submit"
        value="Add Room">
-```
+
 
 </form>
 

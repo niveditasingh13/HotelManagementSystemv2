@@ -1,3 +1,4 @@
+<%@ page isELIgnored="false" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="model.entity.Room" %>
@@ -7,7 +8,7 @@
 <head>
     <title>Admin Dashboard</title>
 
-```
+
 <style>
 
     body{
@@ -36,7 +37,7 @@
     }
 
 </style>
-```
+
 
 </head>
 
@@ -60,7 +61,7 @@
 
 <table>
 
-```
+
 <tr>
 
     <th>Room Id</th>
@@ -71,7 +72,7 @@
     <th>Actions</th>
 
 </tr>
-```
+
 
 <%
 
@@ -87,7 +88,7 @@ for(Room room : rooms){
 
 <tr>
 
-```
+
 <td>
     <%= room.getRoomId() %>
 </td>
@@ -122,7 +123,7 @@ for(Room room : rooms){
     </a>
 
 </td>
-```
+
 
 </tr>
 

@@ -16,7 +16,6 @@
 
 <form action="<%= request.getContextPath() %>/admin/edit-room"
       method="post">
-
     <input type="hidden" name="roomId" value="<%= room.getRoomId() %>">
 
     Room Number:

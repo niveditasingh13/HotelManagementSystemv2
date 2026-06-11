@@ -25,9 +25,13 @@ public class AuthorizationFilter implements Filter {
                 (HttpServletResponse) response;
 
         String uri = req.getRequestURI();
+        String contextPath =
+                req.getContextPath();
 
         // Public pages
-        if (uri.contains("login")
+        // Public URLs
+        if (uri.equals(contextPath + "/")
+                || uri.contains("login")
                 || uri.contains("register")
                 || uri.contains(".css")
                 || uri.contains(".js")

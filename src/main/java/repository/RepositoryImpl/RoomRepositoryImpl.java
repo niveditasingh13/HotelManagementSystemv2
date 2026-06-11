@@ -163,4 +163,25 @@ public class RoomRepositoryImpl implements RoomRepository {
 
     }
 
+    @Override
+    public List<Room> findAvailableRooms() {
+
+        EntityManager em =
+                JPAUtil.getEntityManagerFactory()
+                        .createEntityManager();
+
+        try {
+
+            return em.createQuery(
+                            "SELECT r FROM Room r WHERE r.status='AVAILABLE'",
+                            Room.class)
+                    .getResultList();
+
+        }
+        finally {
+
+            em.close();
+        }
+    }
+
 }

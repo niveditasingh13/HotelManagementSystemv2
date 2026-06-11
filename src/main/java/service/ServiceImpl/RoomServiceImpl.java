@@ -1,17 +1,23 @@
 package service.ServiceImpl;
 
 import model.entity.Room;
+import org.springframework.stereotype.Service;
 import repository.IRepository.RoomRepository;
 import repository.RepositoryImpl.RoomRepositoryImpl;
 import service.IService.IRoomService;
+import repository.IRepository.BookingRepository;
+import repository.RepositoryImpl.BookingRepositoryImpl;
 
 import java.util.List;
 
 
+@Service
 public class RoomServiceImpl implements IRoomService {
 
     private final RoomRepository roomRepository =
             new RoomRepositoryImpl();
+    private final BookingRepository bookingRepository =
+            new BookingRepositoryImpl();
 
     @Override
     public Room addRoom(Room room) {
@@ -38,6 +44,11 @@ public class RoomServiceImpl implements IRoomService {
     @Override
     public void deleteRoom(Long roomId) {
 
+        if(bookingRepository.existsByRoomId(roomId))
+        {
+            throw new RuntimeException(
+                    "Cannot delete room because bookings exist");
+        }
         roomRepository.delete(roomId);
     }
     @Override
@@ -52,6 +63,12 @@ public class RoomServiceImpl implements IRoomService {
     public List<Room> getAllRooms() {
 
         return roomRepository.findAll();
+    }
+
+    @Override
+    public List<Room> getAvailableRooms() {
+
+        return roomRepository.findAvailableRooms();
     }
 
 

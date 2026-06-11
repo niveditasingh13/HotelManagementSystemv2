@@ -161,5 +161,29 @@ public class BookingRepositoryImpl implements BookingRepository {
             em.close();
         }
     }
+    @Override
+    public boolean existsByRoomId(Long roomId)
+    {
+        EntityManager em =
+                JPAUtil.getEntityManagerFactory()
+                        .createEntityManager();
+
+        try {
+
+            Long count =
+                    em.createQuery(
+                                    "SELECT COUNT(b) FROM Booking b WHERE b.room.roomId = :roomId",
+                                    Long.class)
+                            .setParameter("roomId", roomId)
+                            .getSingleResult();
+
+            return count > 0;
+        }
+        finally {
+            em.close();
+        }
+    }
+
+
 
 }

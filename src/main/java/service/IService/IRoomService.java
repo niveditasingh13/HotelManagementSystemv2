@@ -15,4 +15,6 @@ public interface IRoomService {
     Room getRoom(Long roomId);
 
     List<Room> getAllRooms();
+
+    List<Room> getAvailableRooms();
 }

@@ -2,10 +2,12 @@ package service.ServiceImpl;
 
 import model.dto.LoginDTO;
 import model.entity.Customer;
+import org.springframework.stereotype.Service;
 import repository.IRepository.CustomerRepository;
 import repository.RepositoryImpl.CustomerRepositoryImpl;
 import service.IService.IAuthService;
 
+@Service
 public class AuthServiceImpl implements IAuthService {
 
     private final CustomerRepository customerRepository =

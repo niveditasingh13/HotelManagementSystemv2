@@ -4,6 +4,7 @@ import model.dto.BookingRequestDTO;
 import model.entity.Booking;
 import model.entity.Customer;
 import model.entity.Room;
+import org.springframework.stereotype.Service;
 import repository.IRepository.BookingRepository;
 import repository.IRepository.CustomerRepository;
 import repository.IRepository.RoomRepository;
@@ -14,6 +15,7 @@ import service.IService.IBookingService;
 
 import java.util.List;
 
+@Service
 public class BookingServiceImpl implements IBookingService {
 
     private final BookingRepository bookingRepository =
@@ -108,6 +110,14 @@ public class BookingServiceImpl implements IBookingService {
     public List<Booking> getAllBookings() {
 
         return bookingRepository.findAll();
+    }
+
+    @Override
+    public List<Booking> getBookingsByCustomer(
+            Long customerId) {
+
+        return bookingRepository
+                .findByCustomerId(customerId);
     }
 
 
